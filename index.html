@@ -1,1 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORKSHOP LIFE — Simulate • Prepare • Create</title>
+<style>
+:root{--ink:#2b2118;--paper:#fbf4e6;--wood:#a8743f;--wood-d:#6e4724;--accent:#e8643c;--gold:#f2b84b;--glass:rgba(34,24,16,.86)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#120d09;color:var(--paper);font-family:"Segoe UI","Trebuchet MS",system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#000}
+canvas#game{position:absolute;left:0;top:0;width:1280px;height:720px;display:block;touch-action:none}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 
+/* ---------- HUD ---------- */
+#hud{position:absolute;right:14px;top:12px;display:none;align-items:center;gap:8px;z-index:5}
+#hud.show{display:flex}
+.pill{background:var(--glass);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:6px 14px;font-size:13px;display:flex;flex-direction:column;gap:4px;min-width:170px}
+.pill .top{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2b84b,#e8643c);transition:width .4s}
+.hbtn{width:40px;height:40px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,.14);font-size:19px;transition:transform .15s,background .15s}
+.hbtn:hover{transform:translateY(-2px);background:rgba(90,60,35,.95)}
+.hbtn.off{opacity:.4}
+
+/* ---------- Panneaux latéraux ---------- */
+.side{position:absolute;right:14px;top:66px;width:330px;max-height:520px;overflow:auto;background:var(--glass);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;display:none;z-index:6}
+.side.show{display:block}
+.side h3{font-size:17px;margin-bottom:10px;color:var(--gold)}
+.row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px;flex-wrap:wrap}
+.row .ic{font-size:20px;width:26px;text-align:center}.row .nm{flex:1}
+.row .q{width:100%;height:4px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.row .q i{display:block;height:100%;background:#8bd35c}
+.empty{font-size:13px;opacity:.7;line-height:1.5}
+.ord{padding:10px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:8px;font-size:13px;line-height:1.5}
+.ord.active{background:rgba(232,100,60,.2);border:1px solid rgba(232,100,60,.6)}
+.ord b{color:var(--gold)}
+
+/* ---------- Indications / toasts ---------- */
+#hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:var(--glass);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:9px 22px;font-size:15px;display:none;z-index:4;pointer-events:none}
+#toasts{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:30;pointer-events:none}
+.toast{background:rgba(30,20,12,.94);border:1px solid var(--gold);border-radius:14px;padding:9px 20px;font-size:15px;animation:tin .3s ease-out,tout .5s ease-in 2.7s forwards}
+.toast.good{border-color:#8bd35c}
+@keyframes tin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(-8px)}}
+
+/* ---------- Écrans ---------- */
+.screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:20;background:radial-gradient(ellipse at 30% 40%,rgba(30,18,10,.55),rgba(10,6,3,.88))}
+.screen.show{display:flex;animation:fin .35s ease-out}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.card{width:760px;max-height:640px;overflow:auto;background:linear-gradient(180deg,rgba(60,42,28,.96),rgba(34,24,16,.97));border:2px solid #8a5a2e;border-radius:22px;padding:28px 34px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h2{font-size:30px;margin-bottom:6px;color:var(--gold);letter-spacing:1px}
+.card p.sub{opacity:.75;margin-bottom:18px;font-size:14px}
+.btn{display:block;width:100%;padding:13px 22px;margin:8px 0;border-radius:14px;font-size:18px;font-weight:700;text-align:left;letter-spacing:.5px;
+  background:linear-gradient(180deg,#b8844e,#8a5a2e);border:1px solid #d9a96a;box-shadow:0 4px 0 #5a3a1c,0 8px 16px rgba(0,0,0,.4);transition:transform .15s,box-shadow .15s,filter .15s,padding .15s}
+.btn:hover{transform:translateX(8px) translateY(-1px);filter:brightness(1.15);padding-left:30px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5a3a1c}
+.btn.primary{background:linear-gradient(180deg,#f08a52,#d9582f);border-color:#ffb98f;box-shadow:0 4px 0 #8a3417,0 8px 16px rgba(0,0,0,.4)}
+.btn.small{width:auto;display:inline-block;font-size:15px;padding:9px 18px;margin-top:16px}
+.btn.small:hover{padding-left:18px;transform:translateY(-2px)}
+
+/* Menu principal */
+#screen-menu{justify-content:flex-start;padding-left:90px}
+.menu-box{width:430px}
+.logo{font-size:64px;line-height:.95;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#fff2cf,#f2b84b 55%,#e8643c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(90,40,10,.8)) drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.tagline{margin:10px 0 28px;letter-spacing:6px;font-size:14px;color:#e8d9bd;font-weight:600}
+.ver{margin-top:22px;font-size:12px;opacity:.55}
+
+/* Cartes d'ateliers */
+.wsgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ws{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;text-align:left;transition:transform .15s,background .15s}
+button.ws:hover{transform:translateY(-4px);background:rgba(232,100,60,.22)}
+.ws .em{font-size:34px}.ws h4{margin:6px 0 4px;font-size:17px}.ws p{font-size:13px;opacity:.8;line-height:1.4}
+.ws.lock{opacity:.4;cursor:not-allowed}
+.ws .tag{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:1px;background:rgba(255,255,255,.14);border-radius:8px;padding:2px 8px}
+
+ul.keys{list-style:none;line-height:2;font-size:16px}
+ul.keys b{display:inline-block;min-width:150px;color:var(--gold)}
+.stat{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.badge{display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border-radius:12px;font-size:13px;background:rgba(139,211,92,.2);border:1px solid #8bd35c}
+.badge.no{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15);opacity:.5}
+.daily{padding:12px 14px;margin:8px 0;border-radius:14px;background:rgba(255,255,255,.07)}
+.daily.ok{background:rgba(139,211,92,.18);border:1px solid #8bd35c}
+.daily .bar{margin-top:8px;height:8px}
+label.set{display:flex;align-items:center;gap:14px;margin:12px 0;font-size:16px}
+label.set span{width:170px}
+input[type=range]{flex:1;accent-color:#e8643c}
+input[type=checkbox]{width:20px;height:20px;accent-color:#e8643c}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:40}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="pill"><div class="top"><span id="hud-ws">—</span><span id="hud-level">Niv. 1</span></div><div class="bar"><i id="hud-xp"></i></div></div>
+    <button class="hbtn" data-act="inv" title="Inventaire (I)">🎒</button>
+    <button class="hbtn" data-act="orders" title="Commandes (O)">📋</button>
+    <button class="hbtn" data-act="workshops" title="Ateliers (Tab)">🗺️</button>
+    <button class="hbtn" id="hb-music" data-act="music" title="Musique">🎵</button>
+    <button class="hbtn" id="hb-sfx" data-act="sfx" title="Effets sonores">🔊</button>
+    <button class="hbtn" data-act="pause" title="Pause (Échap)">⏸</button>
+  </div>
+
+  <aside id="panel-inv" class="side"><h3>🎒 Inventaire</h3><div id="inv-list"></div></aside>
+  <aside id="panel-orders" class="side"><h3>📋 Commandes</h3><div id="orders-list"></div></aside>
+  <div id="hint"></div>
+
+  <!-- Menu principal -->
+  <section id="screen-menu" class="screen"><div class="menu-box">
+    <div class="logo">WORKSHOP<br>LIFE</div>
+    <div class="tagline">SIMULATE • PREPARE • CREATE</div>
+    <button class="btn primary" data-act="play">▶ Jouer</button>
+    <button class="btn" data-act="workshops">🗺️ Choisir un atelier</button>
+    <button class="btn" data-act="free">🕊️ Mode libre</button>
+    <button class="btn" data-act="controls">⌨️ Commandes</button>
+    <button class="btn" data-act="daily">⭐ Défis quotidiens</button>
+    <button class="btn" data-act="progress">📈 Progression</button>
+    <button class="btn" data-act="settings">⚙️ Paramètres</button>
+    <div class="ver">V1 — Ferme &amp; Cuisine japonaise (chaîne du riz)</div>
+  </div></section>
+
+  <!-- Ateliers -->
+  <section id="screen-workshops" class="screen"><div class="card">
+    <h2>Choisir un atelier</h2><p class="sub">Voyagez directement vers un atelier. Les ateliers grisés ne sont pas encore développés.</p>
+    <div class="wsgrid" id="ws-list"></div>
+    <button class="btn small" data-act="back">← Retour</button>
+  </div></section>
+
+  <!-- Commandes clavier/souris -->
+  <section id="screen-controls" class="screen"><div class="card">
+    <h2>Commandes</h2><p class="sub">Tout se joue aux flèches et à la souris.</p>
+    <ul class="keys">
+      <li><b>← / →</b> se déplacer (Q / D fonctionnent aussi)</li>
+      <li><b>Clic sur un poste</b> utiliser le poste (le personnage s'y rend seul)</li>
+      <li><b>Espace / Entrée</b> utiliser le poste le plus proche</li>
+      <li><b>Clic maintenu</b> verser, couper, tirer, balayer…</li>
+      <li><b>Glisser</b> battre les épis, tourner l'eau, arracher</li>
+      <li><b>Échap</b> quitter un poste / ouvrir la pause</li>
+      <li><b>I / O / Tab</b> inventaire / commandes / ateliers</li>
+    </ul>
+    <button class="btn small" data-act="back">← Retour</button>
+  </div></section>
+
+  <!-- Défis -->
+  <section id="screen-daily" class="screen"><div class="card">
+    <h2>Défis quotidiens</h2><p class="sub">Facultatifs. Trois nouveaux défis chaque jour ; chaque défi réussi rapporte de l'XP.</p>
+    <div id="daily-list"></div>
+    <button class="btn small" data-act="back">← Retour</button>
+  </div></section>
+
+  <!-- Progression -->
+  <section id="screen-progress" class="screen"><div class="card">
+    <h2>Progression</h2><div id="progress-body"></div>
+    <button class="btn small" data-act="back">← Retour</button>
+  </div></section>
+
+  <!-- Paramètres -->
+  <section id="screen-settings" class="screen"><div class="card">
+    <h2>Paramètres</h2><p class="sub">Les réglages sont sauvegardés automatiquement.</p>
+    <label class="set"><span>Volume général</span><input type="range" id="vol-master" min="0" max="100"></label>
+    <label class="set"><span>Volume musique</span><input type="range" id="vol-music" min="0" max="100"></label>
+    <label class="set"><span>Volume effets</span><input type="range" id="vol-sfx" min="0" max="100"></label>
+    <label class="set"><span>Musique</span><input type="checkbox" id="chk-music"></label>
+    <label class="set"><span>Effets sonores</span><input type="checkbox" id="chk-sfx"></label>
+    <button class="btn small" data-act="fs">⛶ Plein écran</button>
+    <button class="btn small" data-act="reset">🗑 Effacer la sauvegarde</button><br>
+    <button class="btn small" data-act="back">← Retour</button>
+  </div></section>
+
+  <!-- Pause -->
+  <section id="screen-pause" class="screen"><div class="card" style="width:460px">
+    <h2>Pause</h2><p class="sub">La partie est sauvegardée automatiquement.</p>
+    <button class="btn primary" data-act="resume">▶ Reprendre</button>
+    <button class="btn" data-act="workshops">🗺️ Changer d'atelier</button>
+    <button class="btn" data-act="settings">⚙️ Paramètres</button>
+    <button class="btn" data-act="menu">🏠 Menu principal</button>
+  </div></section>
+
+  <div id="toasts"></div>
+  <div id="fade"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
