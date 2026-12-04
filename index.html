@@ -4,526 +4,311 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08070d">
 <title>ZETRIX | Official</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --bg: #08070d;
-  --purple: #a855f7;
-  --pink: #e879f9;
-  --white: #f8f7ff;
-  --muted: #898697;
-}
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
-
 body {
   min-height: 100vh;
-  overflow-x: hidden;
-  font-family: Inter, sans-serif;
-  color: var(--white);
-  background:
-    radial-gradient(ellipse at 50% 0%, #40146b44, transparent 48%),
-    radial-gradient(ellipse at 0% 60%, #32105a22, transparent 40%),
-    var(--bg);
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .13;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
-  z-index: 5;
-}
-
-.background-glow {
-  position: fixed;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: #8b31e8;
-  filter: blur(160px);
-  opacity: .13;
-  top: 20%;
-  left: 50%;
-  transform: translateX(-50%);
-  pointer-events: none;
-  animation: glow 7s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-  from { opacity: .08; transform: translateX(-50%) scale(.8); }
-  to { opacity: .2; transform: translateX(-50%) scale(1.2); }
+  background: #050505;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
 }
 
 .container {
-  width: min(100% - 36px, 620px);
-  margin: auto;
-  padding: 65px 0 35px;
-  position: relative;
-  z-index: 2;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 65px;
-  animation: appear .7s ease both;
-}
-
-.logo {
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 3px;
-}
-
-.logo span { color: var(--purple); }
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #aaa5b7;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  background: #4ade80;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #4ade80;
-  animation: pulse 1.8s infinite;
-}
-
-@keyframes pulse {
-  50% { opacity: .4; box-shadow: 0 0 3px #4ade80; }
-}
-
-.hero {
-  text-align: center;
-  animation: appear .8s .1s ease both;
-}
-
-.brand-icon {
-  width: 90px;
-  height: 90px;
-  margin: 0 auto 25px;
-  border-radius: 27px;
-  display: grid;
-  place-items: center;
-  font-size: 48px;
-  font-weight: 900;
-  color: white;
-  background: linear-gradient(145deg, #bd69ff, #6524bd 65%, #30105e);
-  box-shadow: 0 0 55px #a855f755, inset 0 1px 1px #ffffff55;
-  transform: rotate(-5deg);
-  transition: .4s;
-}
-
-.brand-icon:hover {
-  transform: rotate(0deg) scale(1.09);
-  box-shadow: 0 0 75px #a855f799;
-}
-
-h1 {
-  font-size: clamp(42px, 10vw, 65px);
-  font-weight: 900;
-  letter-spacing: -4px;
-  line-height: 1;
-}
-
-h1 span {
-  background: linear-gradient(100deg, #fff, #d6a5ff, #a855f7);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.subtitle {
-  margin-top: 15px;
-  color: var(--muted);
-  font-size: 13px;
-  letter-spacing: 3px;
-  font-weight: 700;
-}
-
-.description {
-  color: #aaa5b7;
-  font-size: 14px;
-  line-height: 1.8;
-  margin: 18px auto 36px;
-  max-width: 390px;
-}
-
-.section-label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 35px 0 15px;
-  color: #777181;
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  font-weight: 900;
-}
-
-.section-label::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: linear-gradient(90deg, #ffffff20, transparent);
-}
-
-.buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.action {
-  position: relative;
   width: 100%;
-  min-height: 76px;
-  padding: 15px 20px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  text-align: left;
-  border: 1px solid #ffffff13;
-  border-radius: 17px;
-  color: white;
-  background: linear-gradient(110deg, #171320, #100e17);
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform .25s, border-color .25s, box-shadow .25s;
-  font-family: inherit;
-}
-
-.action::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent, #ffffff0d, transparent);
-  transform: translateX(-110%);
-  transition: transform .65s;
-}
-
-.action:hover::before { transform: translateX(110%); }
-
-.action:hover {
-  transform: translateY(-4px);
-  border-color: #a855f777;
-  box-shadow: 0 12px 35px #8b31e822;
-}
-
-.action:active { transform: scale(.98); }
-
-.action-icon {
-  flex-shrink: 0;
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: #a855f725;
-  color: #d7a8ff;
-  font-size: 20px;
-}
-
-.action-text {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  flex: 1;
-}
-
-.action-text strong {
-  font-size: 13px;
-  letter-spacing: .5px;
-  font-weight: 900;
-}
-
-.action-text small {
-  color: #898394;
-  font-size: 11px;
-}
-
-.arrow {
-  font-size: 20px;
-  color: #777181;
-  transition: .25s;
-}
-
-.action:hover .arrow {
-  color: #d6a5ff;
-  transform: translateX(4px);
-}
-
-.download {
-  min-height: 88px;
-  border: 1px solid #bd7aff80;
-  background:
-    radial-gradient(ellipse at 100% 0%, #a855f733, transparent 55%),
-    linear-gradient(110deg, #28163d, #151020);
-  box-shadow: 0 0 35px #a855f71c, inset 0 1px #ffffff15;
-}
-
-.download .action-icon {
-  width: 49px;
-  height: 49px;
-  background: linear-gradient(145deg, #bd69ff, #7529c6);
-  color: white;
-  box-shadow: 0 0 22px #a855f766;
-}
-
-.download .action-text strong { font-size: 14px; }
-
-.download .arrow {
-  color: #d7a8ff;
-  font-size: 23px;
-}
-
-.download-badge {
-  position: absolute;
-  top: 9px;
-  right: 12px;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  color: #dcbaff;
-  background: #a855f72b;
-  padding: 5px 8px;
-  border-radius: 20px;
-}
-
-.collab {
-  margin-top: 45px;
-  padding: 25px;
-  border: 1px solid #ffffff13;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #17131eaa, #100e16aa);
-  position: relative;
-  overflow: hidden;
-  animation: appear .8s .4s ease both;
-}
-
-.collab::after {
-  content: "";
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  right: -100px;
-  top: -110px;
-  background: #a855f7;
-  filter: blur(90px);
-  opacity: .35;
-}
-
-.collab-label {
-  color: #b98bea;
-  font-size: 9px;
-  letter-spacing: 3px;
-  font-weight: 900;
-  margin-bottom: 12px;
-}
-
-.collab h2 {
-  font-size: 25px;
-  letter-spacing: -1px;
-  font-weight: 900;
-}
-
-.collab p {
-  margin-top: 7px;
-  color: #928b9f;
-  font-size: 12px;
-}
-
-.collab .buttons { margin-top: 20px; }
-
-.collab .action {
-  min-height: 65px;
-  background: #ffffff06;
-}
-
-footer {
+  max-width: 440px;
   text-align: center;
-  margin-top: 55px;
-  padding-bottom: 15px;
-  color: #625d6b;
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: 700;
+  animation: appear .8s ease;
 }
-
-footer span { color: #b878f5; }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(22px); }
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: .7s ease;
+.logo {
+  width: 95px;
+  height: 95px;
+  border: 2px solid white;
+  border-radius: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 22px;
+  font-size: 38px;
+  font-weight: 900;
+  animation: float 4s infinite ease-in-out;
 }
 
-.reveal.visible {
+@keyframes float {
+  50% { transform: translateY(-7px); }
+}
+
+h1 {
+  font-size: 38px;
+  letter-spacing: 6px;
+  font-weight: 900;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 10px;
+  margin-bottom: 35px;
+}
+
+.link {
+  width: 100%;
+  min-height: 78px;
+  padding: 16px 20px;
+  border: 1px solid #292929;
+  border-radius: 16px;
+  background: #111;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  transition: .3s ease;
+  cursor: pointer;
+}
+
+.link:hover {
+  transform: translateY(-4px);
+  border-color: white;
+  background: #1b1b1b;
+  box-shadow: 0 12px 30px #ffffff12;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon {
+  width: 43px;
+  height: 43px;
+  background: white;
+  color: black;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.description {
+  color: #888;
+  font-size: 12px;
+}
+
+.arrow {
+  font-size: 21px;
+  color: #888;
+  transition: .3s;
+}
+
+.link:hover .arrow {
+  color: white;
+  transform: translate(3px, -3px);
+}
+
+.install {
+  background: white;
+  color: black;
+  border-color: white;
+  margin-bottom: 35px;
+}
+
+.install .icon {
+  background: black;
+  color: white;
+}
+
+.install .description {
+  color: #666;
+}
+
+.install .arrow {
+  color: black;
+}
+
+.install:hover {
+  background: #dedede;
+  border-color: white;
+}
+
+.category {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.collab-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-8px);
+  transition: max-height .4s ease, opacity .3s ease, transform .3s ease;
+}
+
+.collab-menu.open {
+  max-height: 220px;
   opacity: 1;
   transform: translateY(0);
+  margin-top: 12px;
 }
 
-@media (max-width: 480px) {
-  .container { padding-top: 35px; }
-  .topbar { margin-bottom: 48px; }
-  .collab { padding: 20px; }
+.collab-button .arrow {
+  transition: transform .3s ease;
+}
+
+.collab-button.open .arrow {
+  transform: rotate(180deg);
+  color: white;
+}
+
+footer {
+  color: #555;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 45px;
+}
+
+.line {
+  width: 45px;
+  height: 2px;
+  background: white;
+  margin: 0 auto 20px;
 }
 </style>
 </head>
 
 <body>
-<div class="background-glow"></div>
 
 <main class="container">
 
-  <header class="topbar">
-    <div class="logo">ZE<span>TRIX</span></div>
-    <div class="status">
-      <span class="status-dot"></span>
-      OFFICIAL PAGE
+  <div class="logo">Z</div>
+
+  <h1>ZETRIX</h1>
+  <p class="subtitle">OFFICIAL LINKS</p>
+
+  <!-- INSTALLATION EN PREMIER -->
+  <a class="link install"
+     href="https://github.com/easyz-code/zetrix/releases/download/v1.0.0/ZETRIX-Tracker-Setup.exe">
+
+    <div class="left">
+      <div class="icon">↓</div>
+      <div class="info">
+        <span class="title">INSTALL ZETRIX TRACKER</span>
+        <span class="description">Download for Windows</span>
+      </div>
     </div>
-  </header>
 
-  <section class="hero">
-    <div class="brand-icon">Z</div>
-    <h1><span>ZETRIX</span></h1>
-    <div class="subtitle">GAMING • PERFORMANCE • TOOLS</div>
-    <p class="description">
-      Welcome to the official ZETRIX page.<br>
-      Find the app, updates and all our links.
-    </p>
-  </section>
+    <span class="arrow">↓</span>
+  </a>
 
-  <div class="section-label">OFFICIAL DOWNLOAD</div>
+  <!-- CATÉGORIE -->
+  <p class="category">COLLABORATION</p>
 
-  <section class="buttons reveal">
-    <button class="action download" onclick="downloadApp()">
-      <span class="download-badge">WINDOWS</span>
-      <span class="action-icon">↓</span>
-      <span class="action-text">
-        <strong>DOWNLOAD ZETRIX TRACKER</strong>
-        <small>Get the Windows application</small>
-      </span>
-      <span class="arrow">↗</span>
-    </button>
-  </section>
+  <!-- BOUTON MENU -->
+  <button class="link collab-button" id="collabButton"
+          type="button" aria-expanded="false"
+          aria-controls="collabMenu">
 
-  <div class="section-label">MY LINKS</div>
-
-  <section class="buttons reveal">
-    <button class="action" onclick="openExternal('https://www.tiktok.com/@pol.buy')">
-      <span class="action-icon">♪</span>
-      <span class="action-text">
-        <strong>TIKTOK</strong>
-        <small>@pol.buy</small>
-      </span>
-      <span class="arrow">↗</span>
-    </button>
-
-    <button class="action" onclick="openExternal('https://POL-BUY.github.io/POL-BUY')">
-      <span class="action-icon">⌘</span>
-      <span class="action-text">
-        <strong>POL BUY WEBSITE</strong>
-        <small>POL-BUY.github.io/POL-BUY</small>
-      </span>
-      <span class="arrow">↗</span>
-    </button>
-  </section>
-
-  <section class="collab reveal">
-    <div class="collab-label">COLLABORATION</div>
-    <h2>POL BUY<span style="color:#b878f5">.</span></h2>
-    <p>Discover our collaboration and socials.</p>
-
-    <div class="buttons">
-      <button class="action" onclick="openExternal('https://www.tiktok.com/@pol.buy')">
-        <span class="action-icon">♪</span>
-        <span class="action-text">
-          <strong>POL BUY ON TIKTOK</strong>
-          <small>@pol.buy</small>
-        </span>
-        <span class="arrow">↗</span>
-      </button>
-
-      <button class="action" onclick="openExternal('https://POL-BUY.github.io/POL-BUY')">
-        <span class="action-icon">↗</span>
-        <span class="action-text">
-          <strong>POL BUY WEBSITE</strong>
-          <small>Visit the website</small>
-        </span>
-        <span class="arrow">↗</span>
-      </button>
+    <div class="left">
+      <div class="icon">✦</div>
+      <div class="info">
+        <span class="title">COLLABORATION</span>
+        <span class="description">Discover our links</span>
+      </div>
     </div>
-  </section>
+
+    <span class="arrow">⌄</span>
+  </button>
+
+  <!-- LIENS DU MENU -->
+  <div class="collab-menu" id="collabMenu">
+
+    <a class="link"
+       href="https://www.tiktok.com/@pol.buy"
+       target="_blank" rel="noopener noreferrer">
+
+      <div class="left">
+        <div class="icon">♪</div>
+        <div class="info">
+          <span class="title">TIKTOK</span>
+          <span class="description">@pol.buy</span>
+        </div>
+      </div>
+
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="link"
+       href="https://POL-BUY.github.io/POL-BUY"
+       target="_blank" rel="noopener noreferrer">
+
+      <div class="left">
+        <div class="icon">⌘</div>
+        <div class="info">
+          <span class="title">POL BUY WEBSITE</span>
+          <span class="description">POL-BUY.github.io/POL-BUY</span>
+        </div>
+      </div>
+
+      <span class="arrow">↗</span>
+    </a>
+
+  </div>
 
   <footer>
-    MADE WITH <span>♥</span> BY ZETRIX<br><br>
-    © 2026 ZETRIX. ALL RIGHTS RESERVED.
+    <div class="line"></div>
+    ZETRIX © 2026
   </footer>
 
 </main>
 
 <script>
-// ======================================
-// CONFIGURATION
-// ======================================
+const collabButton = document.getElementById("collabButton");
+const collabMenu = document.getElementById("collabMenu");
 
-// Remplace cette adresse par ton vrai dépôt GitHub.
-// Elle ouvrira la dernière version publiée dans Releases.
-const DOWNLOAD_URL =
-  "https://github.com/easyz-code/zetrix/releases/latest";
+collabButton.addEventListener("click", () => {
+  const opened = collabMenu.classList.toggle("open");
 
-function downloadApp() {
-  if (DOWNLOAD_URL.includes("TON-PSEUDO")) {
-    alert("Le téléchargement sera disponible dès que tu auras publié le fichier .exe sur GitHub Releases.");
-    return;
-  }
-
-  window.open(DOWNLOAD_URL, "_blank", "noopener,noreferrer");
-}
-
-function openExternal(url) {
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-// Animations d'apparition au défilement
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach((element) => {
-  observer.observe(element);
+  collabButton.classList.toggle("open", opened);
+  collabButton.setAttribute("aria-expanded", String(opened));
 });
 </script>
 
